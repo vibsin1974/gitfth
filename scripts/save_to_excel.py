@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""부산 약국/병원 검색 결과 JSON을 엑셀 파일로 저장한다."""
+"""검색 결과 JSON을 엑셀 파일로 저장한다."""
 
 import json
+import sys
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -35,9 +36,11 @@ def save_results_to_excel(results: list[dict], output_path: str) -> None:
 
 
 def main() -> None:
-    results = json.loads(DEFAULT_INPUT.read_text(encoding="utf-8"))
-    save_results_to_excel(results, str(DEFAULT_OUTPUT))
-    print(f"{len(results)}건 저장 완료: {DEFAULT_OUTPUT}")
+    input_path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_INPUT
+    output_path = Path(sys.argv[2]) if len(sys.argv) > 2 else DEFAULT_OUTPUT
+    results = json.loads(input_path.read_text(encoding="utf-8"))
+    save_results_to_excel(results, str(output_path))
+    print(f"{len(results)}건 저장 완료: {output_path}")
 
 
 if __name__ == "__main__":
