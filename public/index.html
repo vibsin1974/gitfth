@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>자료실</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>자료실</h1>
+    <div id="auth-area">
+      <button id="login-btn">관리자 로그인</button>
+      <button id="logout-btn" class="hidden">로그아웃</button>
+    </div>
+  </header>
+
+  <div id="login-form" class="panel hidden">
+    <input type="password" id="login-password" placeholder="관리자 비밀번호" />
+    <button id="login-submit">로그인</button>
+    <span id="login-error" class="error"></span>
+  </div>
+
+  <div id="upload-form" class="panel hidden">
+    <h2>자료 업로드</h2>
+    <input type="file" id="upload-input" />
+    <button id="upload-submit">업로드</button>
+    <span id="upload-error" class="error"></span>
+  </div>
+
+  <table id="file-table">
+    <thead>
+      <tr>
+        <th>파일명</th>
+        <th>크기</th>
+        <th>업로드일</th>
+        <th>다운로드</th>
+        <th id="delete-col-header" class="hidden">삭제</th>
+      </tr>
+    </thead>
+    <tbody id="file-list"></tbody>
+  </table>
+  <p id="empty-message" class="hidden">등록된 자료가 없습니다.</p>
+
+  <script src="main.js"></script>
+</body>
+</html>
